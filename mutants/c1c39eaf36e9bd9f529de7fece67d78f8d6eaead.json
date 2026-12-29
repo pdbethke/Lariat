@@ -1,0 +1,55 @@
+{
+  "format": "corral-mutants-2",
+  "files": {
+    "Sources/LassoParser/LassoParser.swift": {
+      "parent_sha256": "d53c4c04e9c2fc83b36cc5fba8bcdd5b8e1a3d60ab04a205efc7e576efbc147f",
+      "mutants": [
+        {
+          "id": "m1",
+          "span": {
+            "Start": 274,
+            "End": 276
+          },
+          "search": "                if character == \"\\\\\", activeQuote != \"`\", index + 1 \u003c characters.count {\n                    index += 2\n                    continue",
+          "replace": "                if character == \"\\\\\", activeQuote != \"`\", index + 1 \u003c characters.count {\n                    index += 1\n                    continue"
+        },
+        {
+          "id": "m2",
+          "span": {
+            "Start": 291,
+            "End": 294
+          },
+          "search": "            if matches(\"//\") {\n                while index \u003c characters.count, characters[index] != \"\\n\" {\n                    index += 1\n                }",
+          "replace": "            if matches(\"//\") {\n                while index \u003c characters.count, characters[index] != \"\\n\", characters[index] != \"]\" {\n                    index += 1\n                }"
+        },
+        {
+          "id": "m3",
+          "span": {
+            "Start": 297,
+            "End": 301
+          },
+          "search": "            if matches(\"/*\") {\n                index += 2\n                while index \u003c characters.count, !matches(\"*/\") {\n                    index += 1\n                }",
+          "replace": "            if matches(\"/*\") {\n                index += 2\n                while index \u003c characters.count, !matches(\"*/\"), characters[index] != \"]\" {\n                    index += 1\n                }"
+        },
+        {
+          "id": "m4",
+          "span": {
+            "Start": 305,
+            "End": 306
+          },
+          "search": "            if character == \"'\" || character == \"\\\"\" || character == \"`\" {\n                quote = character",
+          "replace": "            if character == \"'\" || character == \"\\\"\" {\n                quote = character"
+        },
+        {
+          "id": "m5",
+          "span": {
+            "Start": 278,
+            "End": 278
+          },
+          "search": "                if character == activeQuote { quote = nil }",
+          "replace": "                if character == activeQuote || character == \"]\" { quote = nil }"
+        }
+      ]
+    }
+  }
+}
